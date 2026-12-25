@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anouar Belbachir — Chef Formateur en Cuisines</title>
+<style>
+  :root{
+    --navy:#1f3b4d;
+    --navy-dark:#162b38;
+    --terracotta:#c1622d;
+    --cream:#f7f3ec;
+    --paper:#ffffff;
+    --ink:#2a2a28;
+    --muted:#6b6b66;
+    --line:#e7e1d6;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    font-family:"Georgia","Iowan Old Style",serif;
+    background:var(--cream);
+    color:var(--ink);
+    line-height:1.55;
+  }
+  header{
+    background:linear-gradient(135deg,var(--navy),var(--navy-dark));
+    color:#fff;
+    padding:4rem 1.5rem 3rem;
+    text-align:center;
+  }
+  header h1{
+    margin:0 0 .3rem;
+    font-size:2.4rem;
+    letter-spacing:.03em;
+    font-weight:600;
+  }
+  header p.role{
+    margin:0;
+    font-size:1.1rem;
+    color:var(--cream);
+    opacity:.85;
+    text-transform:uppercase;
+    letter-spacing:.12em;
+  }
+  nav{
+    background:var(--navy-dark);
+    display:flex;
+    justify-content:center;
+    gap:2rem;
+    flex-wrap:wrap;
+    padding:.8rem 1rem;
+    font-family:Arial, sans-serif;
+    font-size:.85rem;
+    letter-spacing:.04em;
+  }
+  nav a{
+    color:#dfe7ec;
+    text-decoration:none;
+    text-transform:uppercase;
+  }
+  nav a:hover{color:var(--terracotta);}
+  main{
+    max-width:880px;
+    margin:0 auto;
+    padding:3rem 1.5rem 4rem;
+  }
+  section{margin-bottom:3rem;}
+  section h2{
+    font-family:Arial, sans-serif;
+    font-size:.95rem;
+    text-transform:uppercase;
+    letter-spacing:.15em;
+    color:var(--terracotta);
+    border-bottom:2px solid var(--line);
+    padding-bottom:.5rem;
+    margin-bottom:1.3rem;
+  }
+  .profile{
+    background:var(--paper);
+    border-left:4px solid var(--terracotta);
+    padding:1.3rem 1.6rem;
+    border-radius:0 6px 6px 0;
+    font-size:1.05rem;
+  }
+  .skills{
+    display:flex;
+    flex-wrap:wrap;
+    gap:.6rem;
+    font-family:Arial, sans-serif;
+  }
+  .skills span{
+    background:var(--paper);
+    border:1px solid var(--line);
+    padding:.4rem .9rem;
+    border-radius:999px;
+    font-size:.85rem;
+    color:var(--navy);
+  }
+  .job{
+    position:relative;
+    padding-left:1.5rem;
+    border-left:2px solid var(--line);
+    padding-bottom:1.8rem;
+  }
+  .job:last-child{padding-bottom:0;}
+  .job::before{
+    content:"";
+    position:absolute;
+    left:-7px;
+    top:.3rem;
+    width:12px;
+    height:12px;
+    border-radius:50%;
+    background:var(--terracotta);
+  }
+  .job h3{
+    margin:0 0 .1rem;
+    font-size:1.15rem;
+  }
+  .job .meta{
+    font-family:Arial, sans-serif;
+    font-size:.82rem;
+    color:var(--muted);
+    margin-bottom:.6rem;
+    text-transform:uppercase;
+    letter-spacing:.03em;
+  }
+  .job ul{
+    margin:.3rem 0 0;
+    padding-left:1.1rem;
+  }
+  .job ul li{margin-bottom:.3rem;}
+  .grid-two{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:2.5rem;
+  }
+  @media(max-width:620px){
+    .grid-two{grid-template-columns:1fr;}
+    header h1{font-size:1.9rem;}
+  }
+  .lang-row{
+    display:flex;
+    justify-content:space-between;
+    font-family:Arial, sans-serif;
+    font-size:.9rem;
+    margin-bottom:.5rem;
+  }
+  .lang-row span.level{color:var(--muted);}
+  .tags{
+    display:flex;
+    flex-wrap:wrap;
+    gap:.5rem;
+    font-family:Arial, sans-serif;
+    font-size:.85rem;
+  }
+  .tags span{
+    background:#efe6d8;
+    padding:.35rem .8rem;
+    border-radius:4px;
+    color:var(--navy-dark);
+  }
+  .edu h3{margin:0 0 .1rem; font-size:1.05rem;}
+  .edu .meta{font-family:Arial, sans-serif; font-size:.82rem; color:var(--muted);}
+  footer{
+    text-align:center;
+    padding:2rem 1rem 3rem;
+    font-family:Arial, sans-serif;
+    font-size:.85rem;
+    color:var(--muted);
+  }
+  footer a{color:var(--terracotta); text-decoration:none;}
+  .contact-bar{
+    display:flex;
+    justify-content:center;
+    gap:1.8rem;
+    flex-wrap:wrap;
+    margin-top:1.2rem;
+    font-family:Arial, sans-serif;
+    font-size:.9rem;
+  }
+  .contact-bar a{
+    color:#fff;
+    text-decoration:none;
+    opacity:.9;
+    border-bottom:1px solid rgba(255,255,255,.4);
+  }
+  .contact-bar a:hover{opacity:1; border-color:var(--terracotta);}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Anouar Belbachir</h1>
+  <p class="role">Chef Formateur en Cuisines</p>
+  <div class="contact-bar">
+    <a href="mailto:anouarbelbachir1985@gmail.com">anouarbelbachir1985@gmail.com</a>
+    <a href="tel:+33695917875">+33 6 95 91 78 75</a>
+    <span>Île-de-France</span>
+  </div>
+</header>
+
+<nav>
+  <a href="#profil">Profil</a>
+  <a href="#experience">Expérience</a>
+  <a href="#competences">Compétences</a>
+  <a href="#formation">Formation</a>
+  <a href="#langues">Langues</a>
+</nav>
+
+<main>
+
+  <section id="profil">
+    <h2>Profil</h2>
+    <div class="profile">
+      Chef cuisinier et formateur polyvalent, fort de plus de 15 ans d'expérience en restauration
+      collective, gastronomie et pâtisserie. Spécialisé dans le management d'équipe, la création de
+      menus et la formation aux techniques culinaires. Aujourd'hui préparateur en pâtisserie et
+      sandwichs, rigoureux sur le contrôle qualité et le respect strict des normes d'hygiène.
+    </div>
+  </section>
+
+  <section id="experience">
+    <h2>Expérience</h2>
+
+    <div class="job">
+      <h3>Préparateur polyvalent pâtisserie, sandwichs</h3>
+      <div class="meta">Boulangerie Ange · Garges-lès-Gonesse · CDI · depuis 03/2025</div>
+      <ul>
+        <li>Préparation des commandes selon les spécifications requises, avec rapidité et précision.</li>
+        <li>Contrôle de la conformité des marchandises reçues (quantité, état des produits livrés).</li>
+        <li>Nettoyage et entretien régulier du matériel et du poste de travail.</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <h3>Chef formateur en cuisines</h3>
+      <div class="meta">École de cuisine Le Labo du Chef · Oran, Algérie · 12/2017 – 01/2025 (7 ans et 2 mois)</div>
+      <ul>
+        <li>Création et direction d'une école de cuisine : pâtisserie occidentale, boulangerie, viennoiserie et gâteaux orientaux.</li>
+        <li>Management d'une équipe de 6 personnes, définition d'objectifs et évaluation du travail.</li>
+        <li>Élaboration des menus et de la carte des plats et des vins.</li>
+        <li>Formation du personnel aux techniques culinaires pour développer compétences et autonomie.</li>
+        <li>Suivi des stocks et application stricte des normes d'hygiène et de sécurité alimentaire.</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <h3>Chef de cuisine</h3>
+      <div class="meta">Internat universitaire · Oran, Algérie · 09/2012 – 04/2013 (8 mois)</div>
+      <ul>
+        <li>Cuisine pour 8 000 personnes, encadrement de 4 équipes.</li>
+        <li>Suivi des stocks et respect des normes d'hygiène et de propreté en cuisine.</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <h3>Chef de cuisine — Freelance</h3>
+      <div class="meta">Salle des fêtes Afrah El Djazayer · Oran, Algérie · 01/2006 – 01/2010 (4 ans et 1 mois)</div>
+      <ul>
+        <li>Cuisine pour mariages et grands événements.</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="grid-two">
+    <section id="competences">
+      <h2>Compétences</h2>
+      <div class="skills">
+        <span>Management d'équipe</span>
+        <span>Leadership positif</span>
+        <span>Sens de l'organisation</span>
+        <span>Sens du détail</span>
+        <span>Pédagogie &amp; diplomatie</span>
+        <span>Contrôle qualité</span>
+        <span>Normes d'hygiène</span>
+        <span>Création de menus</span>
+        <span>Gastronomie</span>
+        <span>Cuisine du monde</span>
+        <span>Flexibilité horaire</span>
+        <span>Persévérance</span>
+      </div>
+    </section>
+
+    <section id="formation">
+      <h2>Formation</h2>
+      <div class="edu">
+        <h3>CAP — Cuisine de collectivité</h3>
+        <div class="meta">Centre de formation professionnelle Cité Djamel · Oran, Algérie · 09/2001 – 08/2002 · Mention bien</div>
+      </div>
+    </section>
+  </div>
+
+  <div class="grid-two">
+    <section id="langues">
+      <h2>Langues</h2>
+      <div class="lang-row"><strong>Arabe</strong><span class="level">Langue maternelle</span></div>
+      <div class="lang-row"><strong>Français</strong><span class="level">Opérationnel</span></div>
+      <div class="lang-row"><strong>Espagnol</strong><span class="level">Débutant (A1)</span></div>
+      <div class="lang-row"><strong>Anglais</strong><span class="level">Débutant</span></div>
+    </section>
+
+    <section id="interets">
+      <h2>Centres d'intérêt</h2>
+      <div class="tags">
+        <span>Pâtisserie</span>
+        <span>Gastronomie</span>
+        <span>Cuisine du monde</span>
+        <span>Judo</span>
+      </div>
+    </section>
+  </div>
+
+</main>
+
+<footer>
+  Anouar Belbachir — Chef Formateur en Cuisines ·
+  <a href="mailto:anouarbelbachir1985@gmail.com">anouarbelbachir1985@gmail.com</a>
+</footer>
+
+</body>
+</html>
