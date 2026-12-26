@@ -278,8 +278,12 @@
     color:#fff; text-shadow:0 1px 8px rgba(0,0,0,.7);
   }
   @media(max-width:860px){
-    .strip{grid-template-columns:1fr;}
-    .strip figure{height:38vh;}
+    .strip figure{height:34vh;}
+  }
+  @media(max-width:560px){
+    .strip{gap:.4rem;}
+    .strip figure{height:30vw; min-height:0;}
+    .strip figcaption{left:.5rem; bottom:.4rem; font-size:.56rem; letter-spacing:.03em;}
   }
 
   /* ---------- stats ---------- */
@@ -393,9 +397,9 @@
     .step:nth-child(3){border-left:none; padding-left:0;}
   }
   @media(max-width:560px){
-    .method{grid-template-columns:1fr;}
-    .step{border-left:none; padding-left:0; border-top:1px solid var(--line); padding-top:1.4rem;}
-    .step:first-child{border-top:none; padding-top:0;}
+    .method{row-gap:1.3rem;}
+    .step{padding:0 1rem;}
+    .step .num{font-size:1.9rem;}
   }
 
   /* ---------- timeline ---------- */
@@ -433,7 +437,7 @@
   .gallery figure:nth-child(4n+3){transition-delay:.16s;}
   .gallery figure:nth-child(4n+4){transition-delay:.24s;}
   @media(max-width:860px){.gallery{column-count:2;}}
-  @media(max-width:560px){.gallery{column-count:1;}}
+  @media(max-width:560px){.gallery{column-count:2; column-gap:.4rem;} .gallery figure{margin:0 0 .4rem;}}
 
   /* ---------- expertise ---------- */
   .expertise{display:grid; grid-template-columns:repeat(3,1fr); gap:1.6rem 2rem;}
@@ -455,7 +459,7 @@
   .expertise .cluster:nth-child(4){transition-delay:.18s;}
   .expertise .cluster:nth-child(5){transition-delay:.24s;}
   .expertise .cluster:nth-child(6){transition-delay:.3s;}
-  @media(max-width:620px){.expertise{grid-template-columns:1fr;}}
+  @media(max-width:620px){.expertise{grid-template-columns:1fr 1fr; gap:1.4rem 1.2rem;}}
 
   /* ---------- contact ---------- */
   .contact-box{
@@ -529,8 +533,20 @@
     .topbar .controls .lang-toggle, .topbar .controls .icon-btn{display:none;}
   }
   @media(max-width:560px){
-    .cards-grid{grid-template-columns:1fr;}
-    .strip{grid-template-columns:1fr;}
+    section{margin:3rem 0;}
+    .section-head{margin:0 0 1.6rem;}
+    main{padding:0 1.1rem;}
+    .cards-grid{gap:.7rem;}
+    .card .thumb{aspect-ratio:1/1;}
+    .card .body{padding:.8rem .9rem 1rem;}
+    .card h3{font-size:.88rem; margin-bottom:.3rem;}
+    .card p{font-size:.76rem; line-height:1.4;}
+    .hero-text{padding-top:2.2rem; padding-bottom:2.2rem;}
+    .hero-text h1{font-size:2rem;}
+    .hero-visual{height:38vh;}
+    .founder .photo{height:280px;}
+    .stats-grid{padding:1.8rem 1.1rem;}
+    .stats-grid b{font-size:2rem;}
   }
 
   @media (prefers-reduced-motion: reduce){
