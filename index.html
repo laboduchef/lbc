@@ -12,12 +12,23 @@
 <style>
   :root{
     --bg:#0a0a0b;
+    --bg-rgb:10,10,11;
     --bg-soft:#141415;
     --panel:#19191a;
     --ink:#f3f2ee;
     --muted:#9a9894;
     --line:rgba(255,255,255,.13);
     --accent:#b4914f;
+  }
+  :root[data-theme="light"]{
+    --bg:#faf7f1;
+    --bg-rgb:250,247,241;
+    --bg-soft:#f1ece0;
+    --panel:#ffffff;
+    --ink:#221c14;
+    --muted:#746b5c;
+    --line:rgba(30,20,10,.14);
+    --accent:#9c7a3c;
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth;}
@@ -28,6 +39,7 @@
     color:var(--ink);
     line-height:1.6;
     position:relative;
+    transition:background .35s ease, color .35s ease;
   }
   body::before{
     content:"";
@@ -63,7 +75,7 @@
   /* ---------- top bar ---------- */
   .topbar{
     position:sticky; top:0; z-index:30;
-    background:rgba(10,10,11,.82);
+    background:rgba(var(--bg-rgb),.82);
     backdrop-filter:blur(10px);
     border-bottom:1px solid var(--line);
     display:flex;
@@ -83,7 +95,7 @@
     display:block; font-weight:500; font-size:.6rem;
     letter-spacing:.16em; color:var(--muted); text-transform:uppercase;
   }
-  .topbar nav{display:flex; gap:1.8rem; flex-wrap:wrap; font-size:.78rem;}
+  .topbar nav{display:flex; gap:1.6rem; flex-wrap:wrap; font-size:.78rem;}
   .topbar nav a{
     position:relative;
     text-decoration:none; text-transform:uppercase; letter-spacing:.1em;
@@ -95,7 +107,32 @@
     background:var(--accent); transition:right .3s ease;
   }
   .topbar nav a:hover{color:var(--ink);}
-  .topbar nav a:hover::after{right:0;}
+  .topbar nav a:hover::after, .topbar nav a.active::after{right:0;}
+  .topbar nav a.active{color:var(--ink);}
+
+  .controls{display:flex; align-items:center; gap:.7rem;}
+
+  .icon-btn{
+    width:36px; height:36px; display:inline-flex; align-items:center; justify-content:center;
+    border:1px solid var(--line); border-radius:2px; background:none; color:var(--ink);
+    cursor:pointer; transition:border-color .25s ease, color .25s ease;
+  }
+  .icon-btn:hover{border-color:var(--accent); color:var(--accent);}
+  .icon-btn svg{width:17px; height:17px;}
+  .icon-btn .moon{display:none;}
+  :root[data-theme="light"] .icon-btn .sun{display:none;}
+  :root[data-theme="light"] .icon-btn .moon{display:block;}
+
+  .lang-toggle{
+    display:flex; border:1px solid var(--line); border-radius:2px; overflow:hidden; font-size:.72rem;
+  }
+  .lang-toggle button{
+    appearance:none; border:none; background:none; color:var(--muted);
+    padding:.5rem .7rem; font-weight:700; letter-spacing:.04em; cursor:pointer;
+    transition:background .25s ease, color .25s ease;
+  }
+  .lang-toggle button.active{background:var(--ink); color:var(--bg);}
+
   .btn{
     display:inline-block;
     border:1px solid var(--ink);
@@ -132,7 +169,7 @@
   .mobile-menu{
     display:none;
     position:fixed; inset:0; top:0; z-index:29;
-    background:rgba(8,8,9,.97); backdrop-filter:blur(8px);
+    background:rgba(var(--bg-rgb),.97); backdrop-filter:blur(8px);
     flex-direction:column; align-items:center; justify-content:center; gap:1.6rem;
     opacity:0; visibility:hidden; transition:opacity .3s ease;
   }
@@ -141,6 +178,7 @@
     font-size:1.3rem; text-transform:uppercase; letter-spacing:.1em;
     text-decoration:none; color:var(--ink); font-weight:600;
   }
+  .mobile-menu .mm-controls{display:flex; gap:1rem; margin-top:1rem;}
 
   /* ---------- hero ---------- */
   .hero{
@@ -180,7 +218,7 @@
   }
   @keyframes heroFadeImg{from{opacity:0; transform:scale(1.04);} to{opacity:1; transform:scale(1);}}
   .hero-visual .f-bg{filter:blur(28px) brightness(.4) saturate(1) grayscale(1);}
-  .hero-visual .f-fg{filter:grayscale(1) contrast(1.12) brightness(.95);}
+  .hero-visual .f-fg{filter:grayscale(1) contrast(1.12) brightness(.95); will-change:transform;}
   .hero-visual::before{
     content:""; position:absolute; inset:0; z-index:2;
     background:linear-gradient(100deg, var(--bg) 0%, transparent 16%);
@@ -264,7 +302,7 @@
     border:1px solid var(--line); border-radius:4px; overflow:hidden; background:var(--panel);
     transition:transform .35s ease, box-shadow .35s ease, border-color .35s ease;
   }
-  .card:hover{transform:translateY(-5px); box-shadow:0 18px 34px rgba(0,0,0,.4); border-color:rgba(255,255,255,.25);}
+  .card:hover{transform:translateY(-5px); box-shadow:0 18px 34px rgba(0,0,0,.25); border-color:var(--accent);}
   .card .thumb{aspect-ratio:4/5;}
   .card .body{padding:1.3rem 1.4rem 1.5rem;}
   .card h3{margin:0 0 .5rem; font-size:1.02rem; font-weight:700;}
@@ -332,7 +370,7 @@
   }
   .tl-item h3{margin:0 0 .15rem; font-size:1.05rem; font-weight:700;}
   .tl-item .meta{font-size:.76rem; color:var(--muted); text-transform:uppercase; letter-spacing:.04em; margin-bottom:.6rem;}
-  .tl-item ul{margin:0; padding-left:1.1rem; font-size:.9rem; color:#d8d6d0;}
+  .tl-item ul{margin:0; padding-left:1.1rem; font-size:.9rem; color:var(--ink);}
   .tl-item ul li{margin-bottom:.3rem;}
   .timeline .tl-item:nth-child(1){transition-delay:0s;}
   .timeline .tl-item:nth-child(2){transition-delay:.08s;}
@@ -367,7 +405,7 @@
     font-size:.76rem; padding:.35rem .75rem; border-radius:2px;
     transition:border-color .25s ease, background .25s ease;
   }
-  .tagrow span:hover{border-color:var(--accent); background:rgba(180,145,79,.08);}
+  .tagrow span:hover{border-color:var(--accent); background:rgba(180,145,79,.1);}
   .expertise .cluster:nth-child(1){transition-delay:0s;}
   .expertise .cluster:nth-child(2){transition-delay:.06s;}
   .expertise .cluster:nth-child(3){transition-delay:.12s;}
@@ -398,6 +436,20 @@
   footer a{text-decoration:none; color:var(--muted); transition:color .25s ease;}
   footer a:hover{color:var(--ink);}
 
+  /* ---------- back to top ---------- */
+  .to-top{
+    position:fixed; right:1.6rem; bottom:1.6rem; z-index:25;
+    width:42px; height:42px; border-radius:50%;
+    background:var(--ink); color:var(--bg);
+    display:flex; align-items:center; justify-content:center;
+    border:none; cursor:pointer;
+    opacity:0; visibility:hidden; transform:translateY(8px);
+    transition:opacity .3s ease, transform .3s ease, visibility .3s ease, background .25s ease;
+  }
+  .to-top.show{opacity:.92; visibility:visible; transform:translateY(0);}
+  .to-top:hover{background:var(--accent); opacity:1;}
+  .to-top svg{width:17px; height:17px;}
+
   @media(max-width:860px){
     .cards-grid{grid-template-columns:1fr 1fr;}
   }
@@ -405,6 +457,7 @@
     .topbar nav{display:none;}
     .burger{display:block;}
     .mobile-menu{display:flex;}
+    .topbar .controls .lang-toggle, .topbar .controls .icon-btn{display:none;}
   }
   @media(max-width:560px){
     .cards-grid{grid-template-columns:1fr;}
@@ -422,47 +475,67 @@
   <a class="brand" href="#top">
     <svg class="mark" viewBox="0 0 48 48" fill="none">
       <circle cx="24" cy="24" r="22" stroke="var(--accent)" stroke-width="1.4"/>
-      <path d="M17 32c2-5 2.5-6 2.5-9a4.5 4.5 0 1 1 9 0c0 3 .5 4 2.5 9" stroke="#f3f2ee" stroke-width="1.4" stroke-linecap="round"/>
-      <path d="M16 32h16" stroke="#f3f2ee" stroke-width="1.4" stroke-linecap="round"/>
+      <path d="M17 32c2-5 2.5-6 2.5-9a4.5 4.5 0 1 1 9 0c0 3 .5 4 2.5 9" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round"/>
+      <path d="M16 32h16" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round"/>
     </svg>
     <span class="word">LBC<small>Le Labo du Chef</small></span>
   </a>
   <nav>
-    <a href="#formations">Formations</a>
-    <a href="#equipe">Équipe</a>
-    <a href="#methode">Méthode</a>
-    <a href="#galerie">Galerie</a>
-    <a href="#contact">Contact</a>
+    <a href="#formations" data-i18n="nav.formations">Formations</a>
+    <a href="#equipe" data-i18n="nav.team">Équipe</a>
+    <a href="#methode" data-i18n="nav.method">Méthode</a>
+    <a href="#galerie" data-i18n="nav.gallery">Galerie</a>
+    <a href="#contact" data-i18n="nav.contact">Contact</a>
   </nav>
-  <a class="btn solid" href="#contact">Nous contacter</a>
-  <button class="burger" id="burgerBtn" aria-label="Ouvrir le menu" aria-expanded="false"><span></span></button>
+  <div class="controls">
+    <div class="lang-toggle" role="group" aria-label="Langue">
+      <button type="button" data-lang-btn="fr" class="active">FR</button>
+      <button type="button" data-lang-btn="en">EN</button>
+    </div>
+    <button class="icon-btn" id="themeBtn" aria-label="Changer de thème">
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2.5M12 19v2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M2.5 12H5M19 12h2.5M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8" stroke-linecap="round"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z"/></svg>
+    </button>
+    <a class="btn solid" href="#contact" data-i18n="nav.cta">Nous contacter</a>
+    <button class="burger" id="burgerBtn" aria-label="Ouvrir le menu" aria-expanded="false"><span></span></button>
+  </div>
 </div>
 
 <div class="mobile-menu" id="mobileMenu">
-  <a href="#formations">Formations</a>
-  <a href="#equipe">Équipe</a>
-  <a href="#methode">Méthode</a>
-  <a href="#galerie">Galerie</a>
-  <a href="#contact">Contact</a>
+  <a href="#formations" data-i18n="nav.formations">Formations</a>
+  <a href="#equipe" data-i18n="nav.team">Équipe</a>
+  <a href="#methode" data-i18n="nav.method">Méthode</a>
+  <a href="#galerie" data-i18n="nav.gallery">Galerie</a>
+  <a href="#contact" data-i18n="nav.contact">Contact</a>
+  <div class="mm-controls">
+    <div class="lang-toggle" role="group" aria-label="Langue">
+      <button type="button" data-lang-btn="fr" class="active">FR</button>
+      <button type="button" data-lang-btn="en">EN</button>
+    </div>
+    <button class="icon-btn" id="themeBtn2" aria-label="Changer de thème">
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2.5M12 19v2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M2.5 12H5M19 12h2.5M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8" stroke-linecap="round"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z"/></svg>
+    </button>
+  </div>
 </div>
 
 <header class="hero" id="top">
   <div class="hero-text">
-    <div class="eyebrow">École & atelier de formation culinaire</div>
+    <div class="eyebrow" data-i18n="hero.eyebrow">École & atelier de formation culinaire</div>
     <h1>LBC — Le Labo du Chef</h1>
-    <p class="lead">
+    <p class="lead" data-i18n="hero.lead">
       Un atelier professionnel où l'on forme des cuisiniers, pâtissiers et boulangers
       aux exigences du métier : hygiène, rigueur et sens du goût. De la pâtisserie fine
       à la cuisine du monde, jusqu'à la restauration en grand volume.
     </p>
     <div class="hero-ctas">
-      <a class="btn solid" href="#formations">Découvrir nos formations</a>
-      <a class="btn" href="#contact">Nous contacter</a>
+      <a class="btn solid" href="#formations" data-i18n="hero.cta1">Découvrir nos formations</a>
+      <a class="btn" href="#contact" data-i18n="hero.cta2">Nous contacter</a>
     </div>
   </div>
   <div class="hero-visual frame">
     <img class="f-bg" src="img/hero-chef.jpg" alt="" aria-hidden="true">
-    <img class="f-fg" src="img/hero-chef.jpg" alt="Chef en cuisine, Le Labo du Chef">
+    <img class="f-fg" id="heroImg" src="img/hero-chef.jpg" alt="Chef en cuisine, Le Labo du Chef">
   </div>
 </header>
 
@@ -470,26 +543,26 @@
   <figure class="frame">
     <img class="f-bg" src="img/atelier-sign.jpg" alt="" aria-hidden="true">
     <img class="f-fg" src="img/atelier-sign.jpg" alt="Enseigne Le Labo du Chef">
-    <figcaption>L'atelier</figcaption>
+    <figcaption data-i18n="strip.workshop">L'atelier</figcaption>
   </figure>
   <figure class="frame">
     <img class="f-bg" src="img/atelier-table.jpg" alt="" aria-hidden="true">
     <img class="f-fg" src="img/atelier-table.jpg" alt="Table de présentation Le Labo du Chef">
-    <figcaption>Les réalisations</figcaption>
+    <figcaption data-i18n="strip.creations">Les réalisations</figcaption>
   </figure>
   <figure class="frame">
     <img class="f-bg" src="img/quiches-tray.jpg" alt="" aria-hidden="true">
     <img class="f-fg" src="img/quiches-tray.jpg" alt="Production de quiches en série">
-    <figcaption>La production</figcaption>
+    <figcaption data-i18n="strip.production">La production</figcaption>
   </figure>
 </div>
 
 <div class="stats">
   <div class="stats-grid">
-    <div><b data-target="2017">0</b><span>Création de l'école</span></div>
-    <div><b data-target="6">0</b><span>Personnes par équipe encadrée</span></div>
-    <div><b data-target="8000">0</b><span>Repas préparés / jour (référence)</span></div>
-    <div><b data-target="4">0</b><span>Langues parlées dans l'équipe</span></div>
+    <div><b data-target="2017">0</b><span data-i18n="stats.founded">Création de l'école</span></div>
+    <div><b data-target="6">0</b><span data-i18n="stats.team">Personnes par équipe encadrée</span></div>
+    <div><b data-target="8000">0</b><span data-i18n="stats.meals">Repas préparés / jour (référence)</span></div>
+    <div><b data-target="4">0</b><span data-i18n="stats.languages">Langues parlées dans l'équipe</span></div>
   </div>
 </div>
 
@@ -497,54 +570,54 @@
 
   <section id="formations">
     <div class="section-head reveal">
-      <div class="eyebrow">Nos formations</div>
-      <h2>Un savoir-faire complet, de l'atelier à l'assiette</h2>
-      <p>Des parcours pratiques encadrés par un chef formateur, pensés pour la restauration professionnelle et événementielle.</p>
+      <div class="eyebrow" data-i18n="formations.eyebrow">Nos formations</div>
+      <h2 data-i18n="formations.h2">Un savoir-faire complet, de l'atelier à l'assiette</h2>
+      <p data-i18n="formations.p">Des parcours pratiques encadrés par un chef formateur, pensés pour la restauration professionnelle et événementielle.</p>
     </div>
     <div class="cards-grid">
       <div class="card reveal">
         <div class="thumb frame"><img class="f-bg" src="img/cheesecake.jpg" alt="" aria-hidden="true"><img class="f-fg" src="img/cheesecake.jpg" alt="Entremets et cheesecakes"></div>
-        <div class="body"><h3>Pâtisserie occidentale</h3><p>Entremets, dressage et contrôle qualité pour une pâtisserie régulière et soignée.</p></div>
+        <div class="body"><h3 data-i18n="card1.h3">Pâtisserie occidentale</h3><p data-i18n="card1.p">Entremets, dressage et contrôle qualité pour une pâtisserie régulière et soignée.</p></div>
       </div>
       <div class="card reveal">
         <div class="thumb frame"><img class="f-bg" src="img/buche.jpg" alt="" aria-hidden="true"><img class="f-fg" src="img/buche.jpg" alt="Bûche et pâtisserie festive"></div>
-        <div class="body"><h3>Pâtisserie festive</h3><p>Bûches, pièces montées et viennoiserie, de la pousse à la finition.</p></div>
+        <div class="body"><h3 data-i18n="card2.h3">Pâtisserie festive</h3><p data-i18n="card2.p">Bûches, pièces montées et viennoiserie, de la pousse à la finition.</p></div>
       </div>
       <div class="card reveal">
         <div class="thumb frame"><img class="f-bg" src="img/rose-pastry.jpg" alt="" aria-hidden="true"><img class="f-fg" src="img/rose-pastry.jpg" alt="Pâtisserie fine et dressage"></div>
-        <div class="body"><h3>Pâtisserie fine</h3><p>Techniques de précision et dressage soigné pour la petite pâtisserie.</p></div>
+        <div class="body"><h3 data-i18n="card3.h3">Pâtisserie fine</h3><p data-i18n="card3.p">Techniques de précision et dressage soigné pour la petite pâtisserie.</p></div>
       </div>
       <div class="card reveal">
         <div class="thumb frame"><img class="f-bg" src="img/paella-1.jpg" alt="" aria-hidden="true"><img class="f-fg" src="img/paella-1.jpg" alt="Cuisine de collectivité"></div>
-        <div class="body"><h3>Cuisine de collectivité</h3><p>Organisation et cadences pour la restauration en grand volume, jusqu'à 8 000 couverts.</p></div>
+        <div class="body"><h3 data-i18n="card4.h3">Cuisine de collectivité</h3><p data-i18n="card4.p">Organisation et cadences pour la restauration en grand volume, jusqu'à 8 000 couverts.</p></div>
       </div>
       <div class="card reveal">
         <div class="thumb frame"><img class="f-bg" src="img/slider.jpg" alt="" aria-hidden="true"><img class="f-fg" src="img/slider.jpg" alt="Sandwicherie et snacking"></div>
-        <div class="body"><h3>Sandwicherie & snacking</h3><p>Préparation rapide et précise, contrôle de conformité des marchandises reçues.</p></div>
+        <div class="body"><h3 data-i18n="card5.h3">Sandwicherie & snacking</h3><p data-i18n="card5.p">Préparation rapide et précise, contrôle de conformité des marchandises reçues.</p></div>
       </div>
       <div class="card reveal">
         <div class="thumb frame"><img class="f-bg" src="img/quiches-tray.jpg" alt="" aria-hidden="true"><img class="f-fg" src="img/quiches-tray.jpg" alt="Management et production"></div>
-        <div class="body"><h3>Management & hygiène</h3><p>Encadrement d'équipe, répartition des tâches et respect strict des normes HACCP.</p></div>
+        <div class="body"><h3 data-i18n="card6.h3">Management & hygiène</h3><p data-i18n="card6.p">Encadrement d'équipe, répartition des tâches et respect strict des normes HACCP.</p></div>
       </div>
     </div>
   </section>
 
   <section id="equipe">
     <div class="section-head reveal">
-      <div class="eyebrow">Notre équipe</div>
-      <h2>Fondé par un chef formateur de terrain</h2>
+      <div class="eyebrow" data-i18n="equipe.eyebrow">Notre équipe</div>
+      <h2 data-i18n="equipe.h2">Fondé par un chef formateur de terrain</h2>
     </div>
     <div class="founder reveal">
       <div class="photo frame"><img class="f-bg" src="img/founder.jpg" alt="" aria-hidden="true"><img class="f-fg" src="img/founder.jpg" alt="Anouar Belbachir, fondateur"></div>
       <div>
-        <blockquote>« Transmettre un savoir-faire exigeant, c'est notre mission depuis 2017. »</blockquote>
+        <blockquote data-i18n="equipe.quote">« Transmettre un savoir-faire exigeant, c'est notre mission depuis 2017. »</blockquote>
         <div class="who">
           <strong>Anouar Belbachir</strong>
-          Fondateur & Chef Formateur en Cuisines — anouarbelbachir1985@gmail.com
+          <span data-i18n="equipe.role">Fondateur & Chef Formateur en Cuisines — anouarbelbachir1985@gmail.com</span>
         </div>
         <a class="btn cv-btn" href="cv-anouar-belbachir.pdf" download="CV-Anouar-Belbachir-LBC.pdf">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 3h7l4 4v14a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/><path d="M14 3v4h4"/><path d="M9 13h6M9 17h6"/></svg>
-          Télécharger le CV
+          <span data-i18n="equipe.cv">Télécharger le CV</span>
         </a>
       </div>
     </div>
@@ -552,74 +625,74 @@
 
   <section id="methode">
     <div class="section-head reveal">
-      <div class="eyebrow">Notre méthode</div>
-      <h2>Un accompagnement en 4 étapes</h2>
+      <div class="eyebrow" data-i18n="methode.eyebrow">Notre méthode</div>
+      <h2 data-i18n="methode.h2">Un accompagnement en 4 étapes</h2>
     </div>
     <div class="method">
       <div class="step reveal">
         <div class="num">01</div>
-        <h3>Évaluation des besoins</h3>
-        <p>Diagnostic du niveau, des objectifs et du contexte (atelier, collectivité, événementiel).</p>
+        <h3 data-i18n="step1.h3">Évaluation des besoins</h3>
+        <p data-i18n="step1.p">Diagnostic du niveau, des objectifs et du contexte (atelier, collectivité, événementiel).</p>
       </div>
       <div class="step reveal">
         <div class="num">02</div>
-        <h3>Formation pratique</h3>
-        <p>Mise en cuisine encadrée : techniques, recettes, gestes et rythmes de production.</p>
+        <h3 data-i18n="step2.h3">Formation pratique</h3>
+        <p data-i18n="step2.p">Mise en cuisine encadrée : techniques, recettes, gestes et rythmes de production.</p>
       </div>
       <div class="step reveal">
         <div class="num">03</div>
-        <h3>Encadrement qualité</h3>
-        <p>Suivi du dressage, contrôle hygiène et accompagnement individuel de l'équipe.</p>
+        <h3 data-i18n="step3.h3">Encadrement qualité</h3>
+        <p data-i18n="step3.p">Suivi du dressage, contrôle hygiène et accompagnement individuel de l'équipe.</p>
       </div>
       <div class="step reveal">
         <div class="num">04</div>
-        <h3>Mise en situation réelle</h3>
-        <p>Service en conditions réelles : collectivité, événementiel ou production quotidienne.</p>
+        <h3 data-i18n="step4.h3">Mise en situation réelle</h3>
+        <p data-i18n="step4.p">Service en conditions réelles : collectivité, événementiel ou production quotidienne.</p>
       </div>
     </div>
   </section>
 
   <section id="parcours">
     <div class="section-head reveal">
-      <div class="eyebrow">Parcours</div>
-      <h2>Des références solides en cuisine et en formation</h2>
+      <div class="eyebrow" data-i18n="parcours.eyebrow">Parcours</div>
+      <h2 data-i18n="parcours.h2">Des références solides en cuisine et en formation</h2>
     </div>
     <div class="timeline">
       <div class="tl-item reveal">
-        <h3>Préparateur polyvalent pâtisserie, sandwichs</h3>
-        <div class="meta">Boulangerie Ange · Garges-lès-Gonesse · CDI · depuis 03/2025</div>
+        <h3 data-i18n="tl1.h3">Préparateur polyvalent pâtisserie, sandwichs</h3>
+        <div class="meta" data-i18n="tl1.meta">Boulangerie Ange · Garges-lès-Gonesse · CDI · depuis 03/2025</div>
         <ul>
-          <li>Préparation des commandes avec rapidité et précision.</li>
-          <li>Contrôle de la conformité des marchandises reçues.</li>
+          <li data-i18n="tl1.li1">Préparation des commandes avec rapidité et précision.</li>
+          <li data-i18n="tl1.li2">Contrôle de la conformité des marchandises reçues.</li>
         </ul>
       </div>
       <div class="tl-item reveal">
-        <h3>Chef formateur en cuisines — École Le Labo du Chef</h3>
-        <div class="meta">Oran, Algérie · 12/2017 – 01/2025 (7 ans et 2 mois)</div>
+        <h3 data-i18n="tl2.h3">Chef formateur en cuisines — École Le Labo du Chef</h3>
+        <div class="meta" data-i18n="tl2.meta">Oran, Algérie · 12/2017 – 01/2025 (7 ans et 2 mois)</div>
         <ul>
-          <li>Création et direction de l'école : pâtisserie occidentale, boulangerie, viennoiserie, gâteaux orientaux.</li>
-          <li>Management d'une équipe de 6 personnes, élaboration des menus et cartes.</li>
-          <li>Formation du personnel aux techniques culinaires et suivi des normes d'hygiène.</li>
+          <li data-i18n="tl2.li1">Création et direction de l'école : pâtisserie occidentale, boulangerie, viennoiserie, gâteaux orientaux.</li>
+          <li data-i18n="tl2.li2">Management d'une équipe de 6 personnes, élaboration des menus et cartes.</li>
+          <li data-i18n="tl2.li3">Formation du personnel aux techniques culinaires et suivi des normes d'hygiène.</li>
         </ul>
       </div>
       <div class="tl-item reveal">
-        <h3>Chef de cuisine — Internat universitaire</h3>
-        <div class="meta">Oran, Algérie · 09/2012 – 04/2013 (8 mois)</div>
-        <ul><li>Cuisine pour 8 000 personnes, encadrement de 4 équipes.</li></ul>
+        <h3 data-i18n="tl3.h3">Chef de cuisine — Internat universitaire</h3>
+        <div class="meta" data-i18n="tl3.meta">Oran, Algérie · 09/2012 – 04/2013 (8 mois)</div>
+        <ul><li data-i18n="tl3.li1">Cuisine pour 8 000 personnes, encadrement de 4 équipes.</li></ul>
       </div>
       <div class="tl-item reveal">
-        <h3>Chef de cuisine — Freelance, événementiel</h3>
-        <div class="meta">Salle des fêtes Afrah El Djazayer · Oran, Algérie · 01/2006 – 01/2010</div>
-        <ul><li>Cuisine pour mariages et grands événements.</li></ul>
+        <h3 data-i18n="tl4.h3">Chef de cuisine — Freelance, événementiel</h3>
+        <div class="meta" data-i18n="tl4.meta">Salle des fêtes Afrah El Djazayer · Oran, Algérie · 01/2006 – 01/2010</div>
+        <ul><li data-i18n="tl4.li1">Cuisine pour mariages et grands événements.</li></ul>
       </div>
     </div>
   </section>
 
   <section id="galerie">
     <div class="section-head reveal">
-      <div class="eyebrow">Galerie</div>
-      <h2>L'atelier en images</h2>
-      <p>Pâtisserie, cuisine du monde et gastronomie — un aperçu de ce qui sort de l'atelier.</p>
+      <div class="eyebrow" data-i18n="galerie.eyebrow">Galerie</div>
+      <h2 data-i18n="galerie.h2">L'atelier en images</h2>
+      <p data-i18n="galerie.p">Pâtisserie, cuisine du monde et gastronomie — un aperçu de ce qui sort de l'atelier.</p>
     </div>
     <div class="gallery">
       <figure><img src="img/paella-1.jpg" alt="Paella aux fruits de mer"></figure>
@@ -639,41 +712,66 @@
 
   <section id="expertise">
     <div class="section-head reveal">
-      <div class="eyebrow">Expertise</div>
-      <h2>Compétences & spécialités</h2>
+      <div class="eyebrow" data-i18n="expertise.eyebrow">Expertise</div>
+      <h2 data-i18n="expertise.h2">Compétences & spécialités</h2>
     </div>
     <div class="expertise">
       <div class="cluster reveal">
-        <h4>Pâtisserie & boulangerie</h4>
-        <div class="tagrow"><span>Pâtisserie occidentale</span><span>Viennoiserie</span><span>Gâteaux orientaux</span></div>
+        <h4 data-i18n="cl1.h4">Pâtisserie & boulangerie</h4>
+        <div class="tagrow">
+          <span data-i18n="cl1.t1">Pâtisserie occidentale</span>
+          <span data-i18n="cl1.t2">Viennoiserie</span>
+          <span data-i18n="cl1.t3">Gâteaux orientaux</span>
+        </div>
       </div>
       <div class="cluster reveal">
-        <h4>Cuisine & production</h4>
-        <div class="tagrow"><span>Cuisine de collectivité</span><span>Gastronomie</span><span>Cuisine du monde</span></div>
+        <h4 data-i18n="cl2.h4">Cuisine & production</h4>
+        <div class="tagrow">
+          <span data-i18n="cl2.t1">Cuisine de collectivité</span>
+          <span data-i18n="cl2.t2">Gastronomie</span>
+          <span data-i18n="cl2.t3">Cuisine du monde</span>
+        </div>
       </div>
       <div class="cluster reveal">
-        <h4>Management & qualité</h4>
-        <div class="tagrow"><span>Encadrement d'équipe</span><span>Normes d'hygiène</span><span>Contrôle qualité</span></div>
+        <h4 data-i18n="cl3.h4">Management & qualité</h4>
+        <div class="tagrow">
+          <span data-i18n="cl3.t1">Encadrement d'équipe</span>
+          <span data-i18n="cl3.t2">Normes d'hygiène</span>
+          <span data-i18n="cl3.t3">Contrôle qualité</span>
+        </div>
       </div>
       <div class="cluster reveal">
-        <h4>Pédagogie</h4>
-        <div class="tagrow"><span>Formation</span><span>Transmission</span><span>Diplomatie</span></div>
+        <h4 data-i18n="cl4.h4">Pédagogie</h4>
+        <div class="tagrow">
+          <span data-i18n="cl4.t1">Formation</span>
+          <span data-i18n="cl4.t2">Transmission</span>
+          <span data-i18n="cl4.t3">Diplomatie</span>
+        </div>
       </div>
       <div class="cluster reveal">
-        <h4>Organisation</h4>
-        <div class="tagrow"><span>Gestion des stocks</span><span>Flexibilité horaire</span><span>Persévérance</span></div>
+        <h4 data-i18n="cl5.h4">Organisation</h4>
+        <div class="tagrow">
+          <span data-i18n="cl5.t1">Gestion des stocks</span>
+          <span data-i18n="cl5.t2">Flexibilité horaire</span>
+          <span data-i18n="cl5.t3">Persévérance</span>
+        </div>
       </div>
       <div class="cluster reveal">
-        <h4>Langues</h4>
-        <div class="tagrow"><span>Arabe</span><span>Français</span><span>Espagnol (A1)</span><span>Anglais</span></div>
+        <h4 data-i18n="cl6.h4">Langues</h4>
+        <div class="tagrow">
+          <span data-i18n="cl6.t1">Arabe</span>
+          <span data-i18n="cl6.t2">Français</span>
+          <span data-i18n="cl6.t3">Espagnol (A1)</span>
+          <span data-i18n="cl6.t4">Anglais</span>
+        </div>
       </div>
     </div>
   </section>
 
   <section id="contact">
     <div class="contact-box reveal">
-      <h2>Travaillons ensemble</h2>
-      <p>Formation sur mesure, encadrement de cuisine ou projet événementiel — contactez LBC.</p>
+      <h2 data-i18n="contact.h2">Travaillons ensemble</h2>
+      <p data-i18n="contact.p">Formation sur mesure, encadrement de cuisine ou projet événementiel — contactez LBC.</p>
       <div class="contact-links">
         <a href="mailto:anouarbelbachir1985@gmail.com">✉ anouarbelbachir1985@gmail.com</a>
         <a href="tel:+33695917875">☎ +33 6 95 91 78 75</a>
@@ -688,8 +786,8 @@
   <div class="brand">
     <svg class="mark" viewBox="0 0 48 48" fill="none" style="width:24px;height:24px;">
       <circle cx="24" cy="24" r="22" stroke="var(--accent)" stroke-width="1.4"/>
-      <path d="M17 32c2-5 2.5-6 2.5-9a4.5 4.5 0 1 1 9 0c0 3 .5 4 2.5 9" stroke="#f3f2ee" stroke-width="1.4" stroke-linecap="round"/>
-      <path d="M16 32h16" stroke="#f3f2ee" stroke-width="1.4" stroke-linecap="round"/>
+      <path d="M17 32c2-5 2.5-6 2.5-9a4.5 4.5 0 1 1 9 0c0 3 .5 4 2.5 9" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round"/>
+      <path d="M16 32h16" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round"/>
     </svg>
     <span>LBC — Le Labo du Chef</span>
   </div>
@@ -697,8 +795,116 @@
   <div style="margin-top:.8rem; opacity:.7;">© 2026 LBC — Le Labo du Chef</div>
 </footer>
 
+<button class="to-top" id="toTopBtn" aria-label="Haut de page">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
+
 <script>
 (function(){
+  /* ---------- i18n ---------- */
+  var I18N = {
+    en: {
+      "nav.formations":"Training", "nav.team":"Team", "nav.method":"Method", "nav.gallery":"Gallery", "nav.contact":"Contact",
+      "nav.cta":"Contact us",
+      "hero.eyebrow":"Culinary training school & workshop",
+      "hero.lead":"A professional workshop where cooks, pastry chefs and bakers are trained to the industry's standards: hygiene, discipline and a real sense of taste. From fine pastry to world cuisine, up to large-scale catering.",
+      "hero.cta1":"Discover our training", "hero.cta2":"Contact us",
+      "strip.workshop":"The workshop", "strip.creations":"Our creations", "strip.production":"Production",
+      "stats.founded":"School founded", "stats.team":"People per team supervised",
+      "stats.meals":"Meals prepared / day (reference)", "stats.languages":"Languages spoken in the team",
+      "formations.eyebrow":"Our training", "formations.h2":"Complete expertise, from workshop to plate",
+      "formations.p":"Hands-on courses led by a chef trainer, designed for professional and event catering.",
+      "card1.h3":"Western pastry", "card1.p":"Entremets, plating and quality control for consistent, refined pastry.",
+      "card2.h3":"Festive pastry", "card2.p":"Yule logs, croquembouche and viennoiserie, from proofing to finishing.",
+      "card3.h3":"Fine pastry", "card3.p":"Precision techniques and careful plating for petits fours.",
+      "card4.h3":"Catering & large-scale cooking", "card4.p":"Organisation and pace for high-volume catering, up to 8,000 covers.",
+      "card5.h3":"Sandwiches & snacking", "card5.p":"Fast, precise preparation and compliance checks on incoming goods.",
+      "card6.h3":"Management & hygiene", "card6.p":"Team supervision, task allocation and strict compliance with HACCP standards.",
+      "equipe.eyebrow":"Our team", "equipe.h2":"Founded by a hands-on chef trainer",
+      "equipe.quote":"“Passing on a demanding craft has been our mission since 2017.”",
+      "equipe.role":"Founder & Culinary Trainer — anouarbelbachir1985@gmail.com",
+      "equipe.cv":"Download CV",
+      "methode.eyebrow":"Our method", "methode.h2":"A 4-step process",
+      "step1.h3":"Needs assessment", "step1.p":"Assessing skill level, goals and context (workshop, catering, events).",
+      "step2.h3":"Hands-on training", "step2.p":"Supervised kitchen practice: techniques, recipes, gestures and production pace.",
+      "step3.h3":"Quality supervision", "step3.p":"Plating follow-up, hygiene checks and one-on-one team coaching.",
+      "step4.h3":"Real-world practice", "step4.p":"Live service conditions: catering, events or daily production.",
+      "parcours.eyebrow":"Career", "parcours.h2":"Solid references in cooking and training",
+      "tl1.h3":"All-round pastry & sandwich preparer", "tl1.meta":"Boulangerie Ange · Garges-lès-Gonesse · Permanent contract · since 03/2025",
+      "tl1.li1":"Preparing orders with speed and precision.", "tl1.li2":"Checking incoming goods for compliance.",
+      "tl2.h3":"Culinary Trainer — Le Labo du Chef School", "tl2.meta":"Oran, Algeria · 12/2017 – 01/2025 (7 years, 2 months)",
+      "tl2.li1":"Founded and ran the school: western pastry, bakery, viennoiserie, oriental pastries.",
+      "tl2.li2":"Managed a team of 6, designed menus and dish cards.",
+      "tl2.li3":"Trained staff in culinary techniques and monitored hygiene standards.",
+      "tl3.h3":"Head Chef — University residence hall", "tl3.meta":"Oran, Algeria · 09/2012 – 04/2013 (8 months)",
+      "tl3.li1":"Cooked for 8,000 people, supervising 4 teams.",
+      "tl4.h3":"Head Chef — Freelance, events", "tl4.meta":"Afrah El Djazayer events hall · Oran, Algeria · 01/2006 – 01/2010",
+      "tl4.li1":"Catering for weddings and large events.",
+      "galerie.eyebrow":"Gallery", "galerie.h2":"The workshop in pictures",
+      "galerie.p":"Pastry, world cuisine and fine dining — a glimpse of what comes out of the workshop.",
+      "expertise.eyebrow":"Expertise", "expertise.h2":"Skills & specialties",
+      "cl1.h4":"Pastry & bakery", "cl1.t1":"Western pastry", "cl1.t2":"Viennoiserie", "cl1.t3":"Oriental pastries",
+      "cl2.h4":"Cooking & production", "cl2.t1":"Catering", "cl2.t2":"Fine dining", "cl2.t3":"World cuisine",
+      "cl3.h4":"Management & quality", "cl3.t1":"Team supervision", "cl3.t2":"Hygiene standards", "cl3.t3":"Quality control",
+      "cl4.h4":"Teaching", "cl4.t1":"Training", "cl4.t2":"Mentoring", "cl4.t3":"Diplomacy",
+      "cl5.h4":"Organisation", "cl5.t1":"Stock management", "cl5.t2":"Flexible hours", "cl5.t3":"Perseverance",
+      "cl6.h4":"Languages", "cl6.t1":"Arabic", "cl6.t2":"French", "cl6.t3":"Spanish (A1)", "cl6.t4":"English",
+      "contact.h2":"Let's work together",
+      "contact.p":"Tailored training, kitchen supervision or an event project — get in touch with LBC."
+    }
+  };
+  var FR_CACHE = {};
+  document.querySelectorAll('[data-i18n]').forEach(function(el){
+    FR_CACHE[el] = null;
+  });
+  var i18nEls = Array.prototype.slice.call(document.querySelectorAll('[data-i18n]'));
+  var frText = new Map();
+  i18nEls.forEach(function(el){ frText.set(el, el.textContent); });
+
+  function applyLang(lang){
+    i18nEls.forEach(function(el){
+      var key = el.getAttribute('data-i18n');
+      if(lang === 'en' && I18N.en[key]){
+        el.textContent = I18N.en[key];
+      } else {
+        el.textContent = frText.get(el);
+      }
+    });
+    document.documentElement.lang = lang;
+    document.querySelectorAll('[data-lang-btn]').forEach(function(b){
+      b.classList.toggle('active', b.getAttribute('data-lang-btn') === lang);
+    });
+    try{ localStorage.setItem('lbc-lang', lang); }catch(e){}
+    currentLang = lang;
+  }
+  var currentLang = 'fr';
+  try{ currentLang = localStorage.getItem('lbc-lang') || 'fr'; }catch(e){}
+  applyLang(currentLang);
+  document.querySelectorAll('[data-lang-btn]').forEach(function(btn){
+    btn.addEventListener('click', function(){ applyLang(btn.getAttribute('data-lang-btn')); });
+  });
+
+  /* ---------- theme ---------- */
+  function applyTheme(theme){
+    document.documentElement.setAttribute('data-theme', theme);
+    try{ localStorage.setItem('lbc-theme', theme); }catch(e){}
+  }
+  var savedTheme = null;
+  try{ savedTheme = localStorage.getItem('lbc-theme'); }catch(e){}
+  if(!savedTheme){
+    savedTheme = (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark';
+  }
+  applyTheme(savedTheme);
+  function toggleTheme(){
+    var cur = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+    applyTheme(cur);
+  }
+  ['themeBtn','themeBtn2'].forEach(function(id){
+    var b = document.getElementById(id);
+    if(b) b.addEventListener('click', toggleTheme);
+  });
+
+  /* ---------- reveal-on-scroll ---------- */
   var io = new IntersectionObserver(function(entries){
     entries.forEach(function(entry){
       if(entry.isIntersecting){
@@ -709,6 +915,35 @@
   }, {threshold:.12, rootMargin:"0px 0px -40px 0px"});
   document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
 
+  /* ---------- stat count-up ---------- */
+  function animateCount(el){
+    var target = parseInt(el.getAttribute('data-target'), 10);
+    var dur = 1300, start = null;
+    function tick(ts){
+      if(!start) start = ts;
+      var p = Math.min((ts - start) / dur, 1);
+      var eased = 1 - Math.pow(1 - p, 3);
+      var locale = currentLang === 'en' ? 'en-US' : 'fr-FR';
+      el.textContent = Math.round(target * eased).toLocaleString(locale);
+      if(p < 1) requestAnimationFrame(tick);
+      else el.textContent = target.toLocaleString(locale);
+    }
+    requestAnimationFrame(tick);
+  }
+  var statsEl = document.querySelector('.stats-grid');
+  if(statsEl){
+    var statObserver = new IntersectionObserver(function(entries, obs){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          document.querySelectorAll('.stats-grid b').forEach(animateCount);
+          obs.disconnect();
+        }
+      });
+    }, {threshold:.4});
+    statObserver.observe(statsEl);
+  }
+
+  /* ---------- mobile menu ---------- */
   var burger = document.getElementById('burgerBtn');
   var menu = document.getElementById('mobileMenu');
   if(burger && menu){
@@ -728,30 +963,49 @@
     });
   }
 
-  function animateCount(el){
-    var target = parseInt(el.getAttribute('data-target'), 10);
-    var dur = 1300, start = null;
-    function tick(ts){
-      if(!start) start = ts;
-      var p = Math.min((ts - start) / dur, 1);
-      var eased = 1 - Math.pow(1 - p, 3);
-      el.textContent = Math.round(target * eased).toLocaleString('fr-FR');
-      if(p < 1) requestAnimationFrame(tick);
-      else el.textContent = target.toLocaleString('fr-FR');
-    }
-    requestAnimationFrame(tick);
-  }
-  var statsEl = document.querySelector('.stats-grid');
-  if(statsEl){
-    var statObserver = new IntersectionObserver(function(entries, obs){
+  /* ---------- active nav link on scroll ---------- */
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.topbar nav a'));
+  var sections = navLinks.map(function(a){ return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
+  if(sections.length){
+    var navObserver = new IntersectionObserver(function(entries){
       entries.forEach(function(entry){
+        var id = '#' + entry.target.id;
+        var link = navLinks.filter(function(a){ return a.getAttribute('href') === id; })[0];
+        if(!link) return;
         if(entry.isIntersecting){
-          document.querySelectorAll('.stats-grid b').forEach(animateCount);
-          obs.disconnect();
+          navLinks.forEach(function(a){ a.classList.remove('active'); });
+          link.classList.add('active');
         }
       });
-    }, {threshold:.4});
-    statObserver.observe(statsEl);
+    }, {rootMargin:"-45% 0px -50% 0px", threshold:0});
+    sections.forEach(function(s){ navObserver.observe(s); });
+  }
+
+  /* ---------- subtle hero parallax ---------- */
+  var heroImg = document.getElementById('heroImg');
+  if(heroImg && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    var ticking = false;
+    window.addEventListener('scroll', function(){
+      if(!ticking){
+        requestAnimationFrame(function(){
+          var y = Math.min(window.scrollY, 600) * 0.05;
+          heroImg.style.transform = 'translateY(' + y + 'px)';
+          ticking = false;
+        });
+        ticking = true;
+      }
+    }, {passive:true});
+  }
+
+  /* ---------- back to top ---------- */
+  var toTop = document.getElementById('toTopBtn');
+  if(toTop){
+    window.addEventListener('scroll', function(){
+      toTop.classList.toggle('show', window.scrollY > 900);
+    }, {passive:true});
+    toTop.addEventListener('click', function(){
+      window.scrollTo({top:0, behavior:'smooth'});
+    });
   }
 })();
 </script>
