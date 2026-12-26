@@ -50,6 +50,11 @@
   img{display:block; max-width:100%; }
   a{color:inherit;}
 
+  .progress-bar{
+    position:fixed; top:0; left:0; height:2.5px; width:0%;
+    background:var(--accent); z-index:40;
+  }
+
   /* ---------- reveal-on-scroll ---------- */
   .reveal{
     opacity:0; transform:translateY(22px);
@@ -89,7 +94,8 @@
     display:flex; align-items:center; gap:.7rem;
     text-decoration:none; color:var(--ink);
   }
-  .brand .mark{width:34px;height:34px;flex:none;}
+  .brand .mark{width:34px;height:34px;flex:none; transition:transform .35s cubic-bezier(.2,.7,.3,1);}
+  .brand:hover .mark{transform:rotate(-8deg) scale(1.08);}
   .brand .word{font-weight:800; font-size:1.05rem; letter-spacing:.02em;}
   .brand .word small{
     display:block; font-weight:500; font-size:.6rem;
@@ -117,8 +123,10 @@
     border:1px solid var(--line); border-radius:2px; background:none; color:var(--ink);
     cursor:pointer; transition:border-color .25s ease, color .25s ease;
   }
-  .icon-btn:hover{border-color:var(--accent); color:var(--accent);}
-  .icon-btn svg{width:17px; height:17px;}
+  .icon-btn:hover{border-color:var(--accent); color:var(--accent); transform:translateY(-2px);}
+  .icon-btn{transition:border-color .25s ease, color .25s ease, transform .25s ease;}
+  .icon-btn svg{width:17px; height:17px; transition:transform .45s cubic-bezier(.3,1.3,.4,1);}
+  .icon-btn.spin svg{transform:rotate(180deg);}
   .icon-btn .moon{display:none;}
   :root[data-theme="light"] .icon-btn .sun{display:none;}
   :root[data-theme="light"] .icon-btn .moon{display:block;}
@@ -148,8 +156,14 @@
     transition:background .25s ease, color .25s ease, transform .25s ease, border-color .25s ease;
   }
   .btn:hover{background:var(--ink); color:var(--bg); transform:translateY(-2px);}
-  .btn.solid{background:var(--ink); color:var(--bg);}
+  .btn.solid{background:var(--ink); color:var(--bg); position:relative; overflow:hidden;}
   .btn.solid:hover{background:var(--accent); border-color:var(--accent); color:#1a1408;}
+  .btn.solid::after{
+    content:""; position:absolute; top:0; left:-60%; width:35%; height:100%;
+    background:linear-gradient(115deg, transparent, rgba(255,255,255,.4), transparent);
+    transform:skewX(-18deg); transition:left .65s ease;
+  }
+  .btn.solid:hover::after{left:135%;}
 
   .burger{
     display:none; flex:none; width:38px; height:38px; border:1px solid var(--line);
@@ -182,12 +196,26 @@
 
   /* ---------- hero ---------- */
   .hero{
+    position:relative;
     display:grid;
     grid-template-columns:1.15fr .85fr;
     height:88vh;
     min-height:560px;
     border-bottom:1px solid var(--line);
   }
+  .scroll-cue{
+    position:absolute; left:50%; bottom:1.4rem; z-index:3;
+    transform:translateX(-50%);
+    width:34px; height:34px; border-radius:50%;
+    border:1px solid var(--line); background:rgba(var(--bg-rgb),.5);
+    display:flex; align-items:center; justify-content:center;
+    color:var(--ink); cursor:pointer;
+    animation:cueBounce 2.2s ease-in-out infinite;
+    transition:border-color .25s ease, color .25s ease;
+  }
+  .scroll-cue:hover{border-color:var(--accent); color:var(--accent);}
+  .scroll-cue svg{width:15px; height:15px;}
+  @keyframes cueBounce{0%,100%{transform:translateX(-50%) translateY(0);} 50%{transform:translateX(-50%) translateY(6px);}}
   .hero-text{
     display:flex; flex-direction:column; justify-content:center;
     padding:3rem clamp(1.6rem,5vw,4.5rem);
@@ -231,6 +259,7 @@
     .hero{grid-template-columns:1fr; height:auto; min-height:0;}
     .hero-visual{height:46vh; order:-1;}
     .hero-visual::before{background:linear-gradient(0deg, var(--bg) 0%, transparent 20%);}
+    .scroll-cue{display:none;}
   }
 
   /* ---------- photo strip ---------- */
@@ -240,6 +269,9 @@
     border-bottom:1px solid var(--line);
   }
   .strip figure{margin:0; height:44vh; min-height:300px;}
+  .strip figure:nth-child(1){transition-delay:0s;}
+  .strip figure:nth-child(2){transition-delay:.1s;}
+  .strip figure:nth-child(3){transition-delay:.2s;}
   .strip figcaption{
     position:absolute; left:1.1rem; bottom:1rem; z-index:2;
     font-size:.72rem; text-transform:uppercase; letter-spacing:.1em;
@@ -263,8 +295,13 @@
     padding:0 1rem;
     transition:transform .3s ease;
   }
+  .stats-grid div{transition:transform .5s cubic-bezier(.2,.7,.3,1), opacity .7s cubic-bezier(.2,.7,.3,1);}
   .stats-grid div:hover{transform:translateY(-3px);}
   .stats-grid div:first-child{border-left:none;}
+  .stats-grid div:nth-child(1){transition-delay:0s;}
+  .stats-grid div:nth-child(2){transition-delay:.08s;}
+  .stats-grid div:nth-child(3){transition-delay:.16s;}
+  .stats-grid div:nth-child(4){transition-delay:.24s;}
   .stats-grid b{
     display:block; font-size:2.5rem; font-weight:800; font-variant-numeric:tabular-nums;
     color:var(--ink);
@@ -300,9 +337,10 @@
   .cards-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:1.4rem;}
   .card{
     border:1px solid var(--line); border-radius:4px; overflow:hidden; background:var(--panel);
-    transition:transform .35s ease, box-shadow .35s ease, border-color .35s ease;
+    transition:transform .5s cubic-bezier(.2,.7,.3,1), box-shadow .4s ease, border-color .4s ease, opacity .7s cubic-bezier(.2,.7,.3,1);
   }
   .card:hover{transform:translateY(-5px); box-shadow:0 18px 34px rgba(0,0,0,.25); border-color:var(--accent);}
+  .card:hover .thumb .f-fg{transform:scale(1.045);}
   .card .thumb{aspect-ratio:4/5;}
   .card .body{padding:1.3rem 1.4rem 1.5rem;}
   .card h3{margin:0 0 .5rem; font-size:1.02rem; font-weight:700;}
@@ -334,7 +372,7 @@
 
   /* ---------- method ---------- */
   .method{display:grid; grid-template-columns:repeat(4,1fr); gap:0;}
-  .step{border-left:1px solid var(--line); padding:0 1.4rem; transition:transform .3s ease;}
+  .step{border-left:1px solid var(--line); padding:0 1.4rem; transition:transform .5s cubic-bezier(.2,.7,.3,1), opacity .7s cubic-bezier(.2,.7,.3,1);}
   .step:hover{transform:translateY(-3px);}
   .step:first-child{border-left:none; padding-left:0;}
   .step .num{
@@ -384,11 +422,16 @@
     position:relative; background:var(--bg-soft);
   }
   .gallery img{
-    width:100%; height:auto; display:block;
+    width:100%; height:auto; display:block; cursor:zoom-in;
     filter:saturate(.92) contrast(1.04);
     transition:transform .5s ease, filter .5s ease;
   }
   .gallery figure:hover img{transform:scale(1.035); filter:saturate(1.05) contrast(1.08);}
+  .gallery figure{transition:opacity .7s cubic-bezier(.2,.7,.3,1), transform .7s cubic-bezier(.2,.7,.3,1);}
+  .gallery figure:nth-child(4n+1){transition-delay:0s;}
+  .gallery figure:nth-child(4n+2){transition-delay:.08s;}
+  .gallery figure:nth-child(4n+3){transition-delay:.16s;}
+  .gallery figure:nth-child(4n+4){transition-delay:.24s;}
   @media(max-width:860px){.gallery{column-count:2;}}
   @media(max-width:560px){.gallery{column-count:1;}}
 
@@ -450,6 +493,32 @@
   .to-top:hover{background:var(--accent); opacity:1;}
   .to-top svg{width:17px; height:17px;}
 
+  /* ---------- lightbox ---------- */
+  .lightbox{
+    position:fixed; inset:0; z-index:60;
+    background:rgba(0,0,0,.92);
+    display:flex; align-items:center; justify-content:center;
+    opacity:0; visibility:hidden;
+    transition:opacity .3s ease, visibility .3s ease;
+  }
+  .lightbox.open{opacity:1; visibility:visible;}
+  .lightbox img{
+    max-width:88vw; max-height:85vh; object-fit:contain;
+    border-radius:3px;
+    transform:scale(.96); transition:transform .35s cubic-bezier(.2,.7,.3,1);
+    box-shadow:0 30px 70px rgba(0,0,0,.6);
+  }
+  .lightbox.open img{transform:scale(1);}
+  .lightbox-close{
+    position:absolute; top:1.4rem; right:1.6rem;
+    width:40px; height:40px; border-radius:50%;
+    border:1px solid rgba(255,255,255,.3); background:rgba(255,255,255,.06);
+    color:#fff; display:flex; align-items:center; justify-content:center; cursor:pointer;
+    transition:background .25s ease, transform .25s ease;
+  }
+  .lightbox-close:hover{background:rgba(255,255,255,.18); transform:rotate(90deg);}
+  .lightbox-close svg{width:18px; height:18px;}
+
   @media(max-width:860px){
     .cards-grid{grid-template-columns:1fr 1fr;}
   }
@@ -470,6 +539,8 @@
 </style>
 </head>
 <body>
+
+<div class="progress-bar" id="progressBar"></div>
 
 <div class="topbar">
   <a class="brand" href="#top">
@@ -537,20 +608,23 @@
     <img class="f-bg" src="img/hero-chef.jpg" alt="" aria-hidden="true">
     <img class="f-fg" id="heroImg" src="img/hero-chef.jpg" alt="Chef en cuisine, Le Labo du Chef">
   </div>
+  <a class="scroll-cue" href="#formations" aria-label="Défiler vers le bas">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 9l7 7 7-7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </a>
 </header>
 
 <div class="strip">
-  <figure class="frame">
+  <figure class="frame reveal">
     <img class="f-bg" src="img/atelier-sign.jpg" alt="" aria-hidden="true">
     <img class="f-fg" src="img/atelier-sign.jpg" alt="Enseigne Le Labo du Chef">
     <figcaption data-i18n="strip.workshop">L'atelier</figcaption>
   </figure>
-  <figure class="frame">
+  <figure class="frame reveal">
     <img class="f-bg" src="img/atelier-table.jpg" alt="" aria-hidden="true">
     <img class="f-fg" src="img/atelier-table.jpg" alt="Table de présentation Le Labo du Chef">
     <figcaption data-i18n="strip.creations">Les réalisations</figcaption>
   </figure>
-  <figure class="frame">
+  <figure class="frame reveal">
     <img class="f-bg" src="img/quiches-tray.jpg" alt="" aria-hidden="true">
     <img class="f-fg" src="img/quiches-tray.jpg" alt="Production de quiches en série">
     <figcaption data-i18n="strip.production">La production</figcaption>
@@ -559,10 +633,10 @@
 
 <div class="stats">
   <div class="stats-grid">
-    <div><b data-target="2017">0</b><span data-i18n="stats.founded">Création de l'école</span></div>
-    <div><b data-target="6">0</b><span data-i18n="stats.team">Personnes par équipe encadrée</span></div>
-    <div><b data-target="8000">0</b><span data-i18n="stats.meals">Repas préparés / jour (référence)</span></div>
-    <div><b data-target="4">0</b><span data-i18n="stats.languages">Langues parlées dans l'équipe</span></div>
+    <div class="reveal"><b data-target="2017">0</b><span data-i18n="stats.founded">Création de l'école</span></div>
+    <div class="reveal"><b data-target="6">0</b><span data-i18n="stats.team">Personnes par équipe encadrée</span></div>
+    <div class="reveal"><b data-target="8000">0</b><span data-i18n="stats.meals">Repas préparés / jour (référence)</span></div>
+    <div class="reveal"><b data-target="4">0</b><span data-i18n="stats.languages">Langues parlées dans l'équipe</span></div>
   </div>
 </div>
 
@@ -695,18 +769,18 @@
       <p data-i18n="galerie.p">Pâtisserie, cuisine du monde et gastronomie — un aperçu de ce qui sort de l'atelier.</p>
     </div>
     <div class="gallery">
-      <figure><img src="img/paella-1.jpg" alt="Paella aux fruits de mer"></figure>
-      <figure><img src="img/cookies.jpg" alt="Cookies gourmands"></figure>
-      <figure><img src="img/sushi.jpg" alt="Makis au saumon"></figure>
-      <figure><img src="img/wrap.jpg" alt="Wrap grillé"></figure>
-      <figure><img src="img/chicken-plate.jpg" alt="Assiette gastronomique"></figure>
-      <figure><img src="img/starter.jpg" alt="Entrée dressée"></figure>
-      <figure><img src="img/buche.jpg" alt="Bûches de pâtisserie"></figure>
-      <figure><img src="img/soup.jpg" alt="Velouté"></figure>
-      <figure><img src="img/taco.jpg" alt="Taco grillé"></figure>
-      <figure><img src="img/quenelles.jpg" alt="Quenelles sauce crémeuse"></figure>
-      <figure><img src="img/rose-pastry.jpg" alt="Pâtisserie fine à la rose"></figure>
-      <figure><img src="img/cheesecake.jpg" alt="Cheesecake biscuit Lotus"></figure>
+      <figure class="reveal"><img src="img/paella-1.jpg" alt="Paella aux fruits de mer"></figure>
+      <figure class="reveal"><img src="img/cookies.jpg" alt="Cookies gourmands"></figure>
+      <figure class="reveal"><img src="img/sushi.jpg" alt="Makis au saumon"></figure>
+      <figure class="reveal"><img src="img/wrap.jpg" alt="Wrap grillé"></figure>
+      <figure class="reveal"><img src="img/chicken-plate.jpg" alt="Assiette gastronomique"></figure>
+      <figure class="reveal"><img src="img/starter.jpg" alt="Entrée dressée"></figure>
+      <figure class="reveal"><img src="img/buche.jpg" alt="Bûches de pâtisserie"></figure>
+      <figure class="reveal"><img src="img/soup.jpg" alt="Velouté"></figure>
+      <figure class="reveal"><img src="img/taco.jpg" alt="Taco grillé"></figure>
+      <figure class="reveal"><img src="img/quenelles.jpg" alt="Quenelles sauce crémeuse"></figure>
+      <figure class="reveal"><img src="img/rose-pastry.jpg" alt="Pâtisserie fine à la rose"></figure>
+      <figure class="reveal"><img src="img/cheesecake.jpg" alt="Cheesecake biscuit Lotus"></figure>
     </div>
   </section>
 
@@ -798,6 +872,13 @@
 <button class="to-top" id="toTopBtn" aria-label="Haut de page">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
 </button>
+
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" id="lightboxClose" aria-label="Fermer">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18" stroke-linecap="round"/></svg>
+  </button>
+  <img id="lightboxImg" src="" alt="">
+</div>
 
 <script>
 (function(){
@@ -895,14 +976,54 @@
     savedTheme = (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark';
   }
   applyTheme(savedTheme);
-  function toggleTheme(){
+  function toggleTheme(btn){
     var cur = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
     applyTheme(cur);
+    if(btn){
+      btn.classList.add('spin');
+      setTimeout(function(){ btn.classList.remove('spin'); }, 450);
+    }
   }
   ['themeBtn','themeBtn2'].forEach(function(id){
     var b = document.getElementById(id);
-    if(b) b.addEventListener('click', toggleTheme);
+    if(b) b.addEventListener('click', function(){ toggleTheme(b); });
   });
+
+  /* ---------- scroll progress bar ---------- */
+  var progressBar = document.getElementById('progressBar');
+  if(progressBar){
+    window.addEventListener('scroll', function(){
+      var h = document.documentElement;
+      var scrolled = (h.scrollTop) / (h.scrollHeight - h.clientHeight) * 100;
+      progressBar.style.width = (isFinite(scrolled) ? scrolled : 0) + '%';
+    }, {passive:true});
+  }
+
+  /* ---------- gallery lightbox ---------- */
+  var lightbox = document.getElementById('lightbox');
+  var lightboxImg = document.getElementById('lightboxImg');
+  var lightboxClose = document.getElementById('lightboxClose');
+  if(lightbox && lightboxImg){
+    document.querySelectorAll('.gallery figure img').forEach(function(img){
+      img.addEventListener('click', function(){
+        lightboxImg.src = img.src;
+        lightboxImg.alt = img.alt;
+        lightbox.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      });
+    });
+    function closeLightbox(){
+      lightbox.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+    lightboxClose.addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', function(e){
+      if(e.target === lightbox) closeLightbox();
+    });
+    document.addEventListener('keydown', function(e){
+      if(e.key === 'Escape') closeLightbox();
+    });
+  }
 
   /* ---------- reveal-on-scroll ---------- */
   var io = new IntersectionObserver(function(entries){
