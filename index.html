@@ -286,6 +286,12 @@
   }
   .founder .who{font-size:.9rem; color:var(--muted);}
   .founder .who strong{color:var(--ink); display:block; font-size:1rem; font-weight:700;}
+  .cv-btn{
+    display:inline-flex; align-items:center; gap:.55rem;
+    margin-top:1.6rem; border-color:var(--accent); color:var(--accent);
+  }
+  .cv-btn svg{width:16px; height:16px; flex:none;}
+  .cv-btn:hover{background:var(--accent); border-color:var(--accent); color:#1a1408;}
   @media(max-width:860px){.founder{grid-template-columns:1fr;} .founder .photo{height:340px;}}
 
   /* ---------- method ---------- */
@@ -536,6 +542,10 @@
           <strong>Anouar Belbachir</strong>
           Fondateur & Chef Formateur en Cuisines — anouarbelbachir1985@gmail.com
         </div>
+        <a class="btn cv-btn" href="cv-anouar-belbachir.pdf" download="CV-Anouar-Belbachir-LBC.pdf">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 3h7l4 4v14a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/><path d="M14 3v4h4"/><path d="M9 13h6M9 17h6"/></svg>
+          Télécharger le CV
+        </a>
       </div>
     </div>
   </section>
