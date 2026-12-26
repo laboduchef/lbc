@@ -169,11 +169,14 @@
     display:none; flex:none; width:38px; height:38px; border:1px solid var(--line);
     border-radius:2px; background:none; cursor:pointer; position:relative;
   }
-  .burger span, .burger span::before, .burger span::after{
-    content:""; position:absolute; left:9px; right:9px; height:1.5px; background:var(--ink);
+  .burger span{
+    position:absolute; left:9px; right:9px; top:18px; height:1.6px; background:var(--ink);
+    transition:background .25s ease;
+  }
+  .burger span::before, .burger span::after{
+    content:""; position:absolute; left:0; right:0; height:1.6px; background:var(--ink);
     transition:transform .3s ease, opacity .25s ease, top .3s ease;
   }
-  .burger span{top:18px;}
   .burger span::before{top:-7px;}
   .burger span::after{top:7px;}
   .burger.open span{background:transparent;}
@@ -192,7 +195,6 @@
     font-size:1.3rem; text-transform:uppercase; letter-spacing:.1em;
     text-decoration:none; color:var(--ink); font-weight:600;
   }
-  .mobile-menu .mm-controls{display:flex; gap:1rem; margin-top:1rem;}
 
   /* ---------- hero ---------- */
   .hero{
@@ -527,10 +529,13 @@
     .cards-grid{grid-template-columns:1fr 1fr;}
   }
   @media(max-width:700px){
+    .topbar{padding:.85rem 1.1rem; gap:.5rem;}
     .topbar nav{display:none;}
     .burger{display:block;}
     .mobile-menu{display:flex;}
-    .topbar .controls .lang-toggle, .topbar .controls .icon-btn{display:none;}
+    .controls{gap:.5rem;}
+    .topbar .controls .btn.solid{display:none;}
+    .brand .word small{display:none;}
   }
   @media(max-width:560px){
     section{margin:3rem 0;}
@@ -594,16 +599,6 @@
   <a href="#methode" data-i18n="nav.method">Méthode</a>
   <a href="#galerie" data-i18n="nav.gallery">Galerie</a>
   <a href="#contact" data-i18n="nav.contact">Contact</a>
-  <div class="mm-controls">
-    <div class="lang-toggle" role="group" aria-label="Langue">
-      <button type="button" data-lang-btn="fr" class="active">FR</button>
-      <button type="button" data-lang-btn="en">EN</button>
-    </div>
-    <button class="icon-btn" id="themeBtn2" aria-label="Changer de thème">
-      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2.5M12 19v2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M2.5 12H5M19 12h2.5M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8" stroke-linecap="round"/></svg>
-      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z"/></svg>
-    </button>
-  </div>
 </div>
 
 <header class="hero" id="top">
